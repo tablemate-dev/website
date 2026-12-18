@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tablemate — state it as a table, the solver fills the blanks</title>
+  <meta name="description" content="tablemate is a table-based modelling language between natural language and constraint solvers. State a problem as a table with blanks; the solver fills them in.">
+  <meta name="theme-color" content="#f4f7f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101817" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="tablemate">
+  <meta property="og:title" content="tablemate — state it as a table, the solver fills the blanks">
+  <meta property="og:description" content="A table-based modelling language between natural language and constraint solvers. Try it in your browser.">
+  <meta property="og:url" content="https://tablemate.dev/">
+  <meta property="og:image" content="https://tablemate.dev/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The tablemate armadillo logo next to the words: State it as a table. The solver fills the blanks.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://tablemate.dev/">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script>try{const t=localStorage.getItem("tablemate-site-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="tablemate home"><span class="logo" aria-hidden="true"></span><span>tablemate</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#idea">Language</a>
+        <a href="#example">Example</a>
+        <a href="https://github.com/tablemate-dev/tm/tree/main/docs">Docs <span class="ext" aria-hidden="true"></span></a>
+        <a href="https://github.com/tablemate-dev/tm">GitHub <span class="ext" aria-hidden="true"></span></a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch color theme" hidden>
+          <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <a class="button button-small button-dark" href="https://tablemate-dev.github.io/tm/">Try the playground <span class="ext" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">A TABLE-BASED MODELLING LANGUAGE</p>
+        <h1>State it as a table.<br><span>The solver fills the blanks.</span></h1>
+        <p class="hero-lead">tablemate is a bridge between <strong>natural language</strong> and <strong>constraint solvers</strong>. You state a problem as a table with blanks; the solver fills them in, and every plan or conflict is reported against your own requirements.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://tablemate-dev.github.io/tm/">Try the playground <span class="ext" aria-hidden="true"></span></a>
+          <a class="button button-outline" href="https://github.com/tablemate-dev/tm">View on GitHub <span class="ext" aria-hidden="true"></span></a>
+        </div>
+        <p class="hero-note">Open source · MIT licensed · Work in progress</p>
+      </div>
+      <div class="hero-visual">
+        <div class="code-window">
+          <div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>museum_six.tm (excerpt)</span></div>
+          <pre><code><span class="comment"># Six guards watch the museum over the weekend.</span>
+<span class="comment"># 4. Jo only works afternoons.</span>
+<span class="comment"># Goal: Spread the shifts as evenly as possible.</span>
+
+<span class="keyword">TABLE</span> <span class="table">roster</span>
+  <span class="keyword">KNOWN</span>   <span class="column">Guard</span> <span class="keyword">IN</span> (Gil, Hal, Ivy, Jo, Kai, Lou)
+  <span class="keyword">KNOWN</span>   (<span class="column">Shift</span>, <span class="column">Day</span>, <span class="column">Part</span>)
+            <span class="keyword">IN</span> ((SatMorning, Saturday, Mor), …)
+  <span class="keyword">UNKNOWN</span> <span class="column">Works</span> <span class="keyword">IN</span> <span class="number">0</span>..<span class="number">1</span>
+
+<span class="keyword">CONSTRAINT</span> <span class="string">"Jo only works afternoons."</span>
+  <span class="keyword">MUSTBE</span> <span class="keyword">NONE</span> <span class="keyword">OF</span> <span class="table">roster</span>[<span class="column">Guard</span> = Jo, <span class="column">Part</span> &lt;&gt; Aft].<span class="column">Works</span>
+
+<span class="keyword">OBJECTIVE</span>
+  <span class="keyword">MINIMIZE</span> <span class="keyword">MAX</span>(<span class="keyword">SUM</span>(<span class="table">roster</span>[<span class="column">Guard</span> = guard].<span class="column">Works</span>)
+               <span class="keyword">FOR</span> guard <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Guard</span>))</code></pre>
+        </div>
+        <a class="run-link" href="#example"><span aria-hidden="true">↓</span> The whole problem, and the plan the solver found</a>
+      </div>
+    </section>
+
+    <section class="glossary-band" aria-labelledby="glossary-title">
+      <div class="container">
+        <h2 class="visually-hidden" id="glossary-title">tablemate in plain words</h2>
+        <dl class="glossary">
+          <div><dt>TABLE</dt><dd>One row for every combination of the known values: each row a possibility.</dd></div>
+          <div><dt>KNOWN</dt><dd>The facts: what the problem states, fixed in advance.</dd></div>
+          <div><dt>UNKNOWN</dt><dd>The blanks: values the solver must determine for every row.</dd></div>
+          <div><dt>CONSTRAINT</dt><dd>One block per requirement, labelled with its exact text.</dd></div>
+          <div><dt>OBJECTIVE</dt><dd>The goal: what the solver minimizes or maximizes.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section container" id="idea">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE IDEA</p><h2>Between words<br>and solvers<span class="accent">.</span></h2></div>
+        <p>Requests come in prose; solvers want variables and equations. tablemate is an intermediate representation between the two: close enough to the request that a person, or an LLM, can write it, and precise enough to be translated and solved.</p>
+      </div>
+      <div class="idea-grid">
+        <article class="idea-card"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18M3 9h18M3 15h18"/></svg></span><h3>Tables with blanks</h3><p>Each row is a possibility, such as "Jo works Saturday afternoon", and an <code>UNKNOWN</code> column says whether it happens. The plan is the same table, filled in.</p><code>UNKNOWN Works IN 0..1</code></article>
+        <article class="idea-card"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg></span><h3>Requirements in words</h3><p>Each requirement keeps its exact text as its label. When no plan exists, the conflict names the requirements that can't hold together.</p><code>CONSTRAINT "Jo only works afternoons."</code></article>
+        <article class="idea-card"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21h8M15 5l4 4"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg></span><h3>Written by people and LLMs</h3><p>Small and regular, so that a local LLM can write it too: on our scheduling and rostering problems, gemma4:12b writes a correct model four times in five or better, with no fine-tuning.</p><code>MUSTBE ATMOST 2 OF r[Person = p].Works</code></article>
+      </div>
+      <p class="section-footnote"><a href="https://github.com/tablemate-dev/tm/blob/main/docs/language.md">Read the language guide <span class="ext" aria-hidden="true"></span></a></p>
+    </section>
+
+    <section class="play-section" id="example">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">AN EXAMPLE</p><h2>Six guards,<br>one weekend<span class="accent">.</span></h2></div>
+          <p>One of the problems tablemate is tested on. The request stays plain prose: the model keeps it as its opening comments, and labels each <code>CONSTRAINT</code> with a requirement's words.</p>
+        </div>
+        <div class="example-grid">
+          <div class="panel request">
+            <p class="panel-title">THE REQUEST</p>
+            <p>Six guards, Gil, Hal, Ivy, Jo, Kai and Lou, watch the museum over the weekend. The shifts are SatMorning, SatAfternoon, SatEvening, SunMorning, SunAfternoon and SunEvening.</p>
+            <ol>
+              <li>Each shift needs exactly two guards.</li>
+              <li>Nobody works two shifts on the same day.</li>
+              <li>Nobody works Saturday evening and then Sunday morning.</li>
+              <li>Jo only works afternoons.</li>
+              <li>Kai must work Saturday evening.</li>
+              <li>Gil and Hal never work together.</li>
+            </ol>
+            <p class="goal"><strong>Goal:</strong> Spread the shifts as evenly as possible.</p>
+          </div>
+          <div class="panel">
+            <p class="panel-title">THE BEST PLAN</p>
+            <table class="plan">
+              <caption class="visually-hidden">Who works which shift: a filled square is a shift worked</caption>
+              <thead>
+                <tr><td></td><th colspan="3" scope="colgroup">Saturday</th><th colspan="3" scope="colgroup" class="day-start">Sunday</th><td></td></tr>
+                <tr><th scope="col"><span class="visually-hidden">Guard</span></th><th scope="col">Mor</th><th scope="col">Aft</th><th scope="col">Eve</th><th scope="col" class="day-start">Mor</th><th scope="col">Aft</th><th scope="col">Eve</th><th scope="col">Shifts</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Gil</th><td class="off"></td><td class="off"></td><td class="on"></td><td class="off day-start"></td><td class="off"></td><td class="on"></td><td class="total">2</td></tr>
+                <tr><th scope="row">Hal</th><td class="off"></td><td class="on"></td><td class="off"></td><td class="off day-start"></td><td class="on"></td><td class="off"></td><td class="total">2</td></tr>
+                <tr><th scope="row">Ivy</th><td class="on"></td><td class="off"></td><td class="off"></td><td class="on day-start"></td><td class="off"></td><td class="off"></td><td class="total">2</td></tr>
+                <tr><th scope="row">Jo</th><td class="off"></td><td class="on"></td><td class="off"></td><td class="off day-start"></td><td class="on"></td><td class="off"></td><td class="total">2</td></tr>
+                <tr><th scope="row">Kai</th><td class="off"></td><td class="off"></td><td class="on"></td><td class="off day-start"></td><td class="off"></td><td class="on"></td><td class="total">2</td></tr>
+                <tr><th scope="row">Lou</th><td class="on"></td><td class="off"></td><td class="off"></td><td class="on day-start"></td><td class="off"></td><td class="off"></td><td class="total">2</td></tr>
+              </tbody>
+            </table>
+            <p class="example-note">The <code>Works</code> column, filled in: two guards per shift, and two shifts each, as even as it gets. CLP(FD) finds it, and proves it best, in a fraction of a second.</p>
+          </div>
+        </div>
+        <details class="model-details">
+          <summary>The whole model: a table, six constraints, an objective</summary>
+          <div class="code-window">
+            <div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>models/rostering/museum_six.tm</span></div>
+            <pre><code><span class="comment"># Six guards, Gil, Hal, Ivy, Jo, Kai and Lou, watch the museum over the weekend.</span>
+<span class="comment"># The shifts are SatMorning, SatAfternoon, SatEvening, SunMorning, SunAfternoon and SunEvening.</span>
+<span class="comment">#</span>
+<span class="comment"># 1. Each shift needs exactly two guards.</span>
+<span class="comment"># 2. Nobody works two shifts on the same day.</span>
+<span class="comment"># 3. Nobody works Saturday evening and then Sunday morning.</span>
+<span class="comment"># 4. Jo only works afternoons.</span>
+<span class="comment"># 5. Kai must work Saturday evening.</span>
+<span class="comment"># 6. Gil and Hal never work together.</span>
+<span class="comment">#</span>
+<span class="comment"># Goal: Spread the shifts as evenly as possible.</span>
+
+<span class="keyword">TABLE</span> <span class="table">roster</span>
+  <span class="keyword">KNOWN</span>   <span class="column">Guard</span>              <span class="keyword">IN</span> (Gil, Hal, Ivy, Jo, Kai, Lou)
+  <span class="keyword">KNOWN</span>   (<span class="column">Shift</span>, <span class="column">Day</span>, <span class="column">Part</span>) <span class="keyword">IN</span> ((SatMorning, Saturday, Mor),
+                                 (SatAfternoon, Saturday, Aft),
+                                 (SatEvening, Saturday, Eve),
+                                 (SunMorning, Sunday, Mor),
+                                 (SunAfternoon, Sunday, Aft),
+                                 (SunEvening, Sunday, Eve))
+  <span class="keyword">UNKNOWN</span> <span class="column">Works</span>              <span class="keyword">IN</span> <span class="number">0</span>..<span class="number">1</span>
+
+<span class="keyword">CONSTRAINT</span> <span class="string">"Each shift needs exactly two guards."</span>
+  <span class="keyword">FOREACH</span> day <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Day</span>)
+  <span class="keyword">FOREACH</span> part <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Part</span>)
+  <span class="keyword">MUSTBE</span> <span class="keyword">SUM</span>(<span class="table">roster</span>[<span class="column">Day</span> = day, <span class="column">Part</span> = part].<span class="column">Works</span>) = <span class="number">2</span>
+
+<span class="keyword">CONSTRAINT</span> <span class="string">"Nobody works two shifts on the same day."</span>
+  <span class="keyword">FOREACH</span> guard <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Guard</span>)
+  <span class="keyword">FOREACH</span> day <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Day</span>)
+  <span class="keyword">MUSTBE</span> <span class="keyword">SUM</span>(<span class="table">roster</span>[<span class="column">Guard</span> = guard, <span class="column">Day</span> = day].<span class="column">Works</span>) &lt;= <span class="number">1</span>
+
+<span class="keyword">CONSTRAINT</span> <span class="string">"Nobody works Saturday evening and then Sunday morning."</span>
+  <span class="keyword">FOREACH</span> evening <span class="keyword">IN</span> <span class="table">roster</span>[<span class="column">Day</span> = Saturday, <span class="column">Part</span> = Eve]
+  <span class="keyword">MUSTBE</span> evening.<span class="column">Works</span> + <span class="table">roster</span>[<span class="column">Guard</span> = evening.<span class="column">Guard</span>, <span class="column">Day</span> = Sunday, <span class="column">Part</span> = Mor].<span class="column">Works</span> &lt;= <span class="number">1</span>
+
+<span class="keyword">CONSTRAINT</span> <span class="string">"Jo only works afternoons."</span>
+  <span class="keyword">MUSTBE</span> <span class="keyword">NONE</span> <span class="keyword">OF</span> <span class="table">roster</span>[<span class="column">Guard</span> = Jo, <span class="column">Part</span> &lt;&gt; Aft].<span class="column">Works</span>
+
+<span class="keyword">CONSTRAINT</span> <span class="string">"Kai must work Saturday evening."</span>
+  <span class="keyword">MUSTBE</span> <span class="table">roster</span>[<span class="column">Guard</span> = Kai, <span class="column">Day</span> = Saturday, <span class="column">Part</span> = Eve].<span class="column">Works</span> = <span class="number">1</span>
+
+<span class="keyword">CONSTRAINT</span> <span class="string">"Gil and Hal never work together."</span>
+  <span class="keyword">FOREACH</span> gil <span class="keyword">IN</span> <span class="table">roster</span>[<span class="column">Guard</span> = Gil]
+  <span class="keyword">MUSTBE</span> gil.<span class="column">Works</span> + <span class="table">roster</span>[<span class="column">Guard</span> = Hal, <span class="column">Day</span> = gil.<span class="column">Day</span>, <span class="column">Part</span> = gil.<span class="column">Part</span>].<span class="column">Works</span> &lt;= <span class="number">1</span>
+
+<span class="keyword">OBJECTIVE</span>
+  <span class="keyword">MINIMIZE</span> <span class="keyword">MAX</span>(<span class="keyword">SUM</span>(<span class="table">roster</span>[<span class="column">Guard</span> = guard].<span class="column">Works</span>) <span class="keyword">FOR</span> guard <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Guard</span>))</code></pre>
+          </div>
+          <a class="run-link" href="https://tablemate-dev.github.io/tm/#share=znVbfT9swEP5XTuGl0bJssLEHBJNaCCVAE0TKmEb7YIiBiNZGcUKppv3vO5-TJmko7ZaHKLbvx_fdfT7lt5VZe1YqVcbTRDx8muaK59OPKnm1HGuKR1sQJa_wkLM0Vg70k4kDJwxf_svcgVPpwBlLgIkYzmXuwIxld4-QPXIwgUC-8JTWM86fuIjdkdiCIa7VY3KfKWAph4hlA5kKTO_o7-49YhFSClp5L7w4yUVllYuFFSXHjcJQJ9A5tl3wGGKhPCA4jxXwV3aXTeaQzWTBiODsuBDIWxnPYSbTJ0XHBTwMr8ErNuUQszmZf1kyR5B5iofADQIChF5Co9L7UwObnL-6WDQMOym9WcnDYNl1qaBYvYwMWtHJ6purO0GJsBnITleZzDP5wDF3WpahL9lkD6LnlLPYUCnqriggwsCvZ6lUcjvh6DQSw27v3AOjiJEAOAvC6wAA-rpg0Hj8ADpvK8LRcrDr7p1IJ3bgiKHVBUszm9w7S80nrg7glu1o9zVPp6WXIgBubhygktjCHbc2dG-q8h_B12RcuW8OfSH6ylkDp7pfBaby16SyxoN1_-y627rZh2EQDS-7fjCEkbXRfbF08OPw0usenugroaMdhQMM0TGacbHDdt3oGZvdtiIJaLPBVTTseRBdDYqjGwwABxCXQsFvHWLsEhUblzst6Bvf3wZ84tSGRkq3N-bZJmCuyoGJT5I3fBYU9g-gXf7_HCoNRqU1gm0Us1J2UVHUybgGvhwuRi0fYIlIedyvEyolV0RE1Rf83qa3euxZNSBBGHgQHi8D0GOF8ux_1_ejSNTKsW501jMtZaCh9U6xCmpvMVs7ipuiQ-uqPWV6jFHvBxqt6gXNWgNUWx3VcOr1RXVVFn0Ie6fe4dD_4VEGP_AH_i8PBt2fnVWiXSgVUb9_TWz8T1DW3k31D6F_HKq_iPGfvw"><span aria-hidden="true">▶</span> Open it in the playground <span class="ext" aria-hidden="true"></span></a>
+        </details>
+      </div>
+    </section>
+
+    <section class="section container" id="playground">
+      <div class="play-layout">
+        <div class="play-copy">
+          <p class="eyebrow">TRY IT</p>
+          <h2>Write, check<br>and run<span class="accent">.</span></h2>
+        </div>
+        <div class="play-copy">
+          <ul class="play-points">
+            <li><strong>Checked as you type</strong>, with the first error and its line.</li>
+            <li><strong>Run</strong> translates the model and solves it: the best plan, or the requirements that conflict.</li>
+            <li><strong>Examples</strong> from ten domains, with reference models, and share links that carry the model.</li>
+            <li><strong>In your browser</strong>: SWI-Prolog runs as WebAssembly; your models stay on your device.</li>
+          </ul>
+          <div class="play-actions">
+            <a class="button button-primary" href="https://tablemate-dev.github.io/tm/">Try the playground <span class="ext" aria-hidden="true"></span></a>
+            <p class="play-note">No install, no sign-up.</p>
+          </div>
+        </div>
+        <figure class="play-image">
+          <img class="shot-light" src="assets/playground-light.webp" alt="The tablemate playground: the examples on the left, the museum model in the editor with the assistant's blocks to keep or discard, and the assistant's tested proposal on the right" width="1920" height="911" loading="lazy">
+          <img class="shot-dark" src="assets/playground-dark.webp" alt="The tablemate playground in its dark theme: the examples on the left, the museum model in the editor with the assistant's blocks to keep or discard, and the assistant's tested proposal on the right" width="1920" height="909" loading="lazy">
+          <figcaption><span class="status-dot"></span>THE LOCAL PLAYGROUND: AN ASSISTANT'S PROPOSAL, TESTED, UNDER REVIEW IN THE EDITOR</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section container story" id="status">
+      <div>
+        <p class="eyebrow">WHERE IT STANDS</p>
+        <h2>A language,<br>not a solver<span class="accent">.</span></h2>
+      </div>
+      <div class="story-copy">
+        <p>tablemate translates; <strong>CLP(FD)</strong>, on SWI-Prolog, does the solving, and the tablemate library does the modelling around it. The language is in place, and is being refined in the playground, problem by problem.</p>
+        <p>An optional assistant, a <strong>local LLM</strong>, runs in the local playground. Its proposals are tested in Prolog before you keep or discard them, block by block, and nothing leaves your computer.</p>
+        <dl class="facts">
+          <div><dt>10</dt><dd>domains, from scheduling and rostering to packing, routing and facility location</dd></div>
+          <div><dt>80</dt><dd>problems from published collections (text2zinc, OptMATH), each read and re-solved independently</dd></div>
+          <div><dt>47</dt><dd>reference models, with the same answers natively and in the browser</dd></div>
+          <div><dt>12B</dt><dd>parameters: the smallest local LLM that gave acceptable results so far</dd></div>
+        </dl>
+        <a class="text-link" href="https://github.com/tablemate-dev/tm/blob/main/docs/benchmark.md">How the LLM benchmark works <span class="ext" aria-hidden="true"></span></a>
+      </div>
+    </section>
+
+    <section class="local-section" id="start">
+      <div class="container getting-started">
+        <div>
+          <p class="eyebrow">RUN IT LOCALLY</p>
+          <h2>Prefer your<br>own terminal<span class="accent">?</span></h2>
+          <p>All you need to solve a model is SWI-Prolog 9. The documentation goes from the language, one idiom at a time, to every form the translator accepts.</p>
+          <div class="text-links">
+            <a href="https://github.com/tablemate-dev/tm/blob/main/docs/language.md">Language <span class="ext" aria-hidden="true"></span></a>
+            <a href="https://github.com/tablemate-dev/tm/blob/main/docs/tutorial.md">Tutorial <span class="ext" aria-hidden="true"></span></a>
+            <a href="https://github.com/tablemate-dev/tm/blob/main/docs/library.md">Library <span class="ext" aria-hidden="true"></span></a>
+            <a href="https://github.com/tablemate-dev/tm/blob/main/docs/benchmark.md">Benchmark <span class="ext" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <div class="terminal-list">
+          <div class="terminal">
+            <div class="terminal-heading"><span>SOLVE A MODEL</span><button class="copy-button" type="button" aria-label="Copy the commands to solve a model" title="Copy the commands to solve a model" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
+            <pre><code>git clone https://github.com/tablemate-dev/tm.git
+cd tm
+swipl src/answer.pl models/rostering/museum_six.tm</code></pre>
+            <p>Prints the best plan, or a minimal conflict. <code>swipl src/translate.pl</code> shows the Prolog a model is translated into.</p>
+            <span class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+          <div class="terminal">
+            <div class="terminal-heading"><span>THE PLAYGROUND, WITH THE ASSISTANT</span><button class="copy-button" type="button" aria-label="Copy the playground command" title="Copy the playground command" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
+            <pre><code>make playground</code></pre>
+            <p>Opens the playground on your computer. Needs Python 3, uv, Node.js and npm; the assistant needs <a href="https://ollama.com/">Ollama <span class="ext" aria-hidden="true"></span></a> and a model of 12B parameters or more. <a href="https://github.com/tablemate-dev/tm/blob/main/web/README.md">Details <span class="ext" aria-hidden="true"></span></a></p>
+            <span class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="end-banner"><div class="container end-inner"><div><p class="eyebrow">NO INSTALL NEEDED</p><h2>Ready to fill in some blanks?</h2></div><a class="button button-primary" href="https://tablemate-dev.github.io/tm/">Try the playground <span class="ext" aria-hidden="true"></span></a></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner">
+    <div><a class="footer-brand" href="./"><span class="logo" aria-hidden="true"></span>tablemate</a><p>State it as a table; the solver fills the blanks.</p></div>
+    <ul class="footer-links">
+      <li><a href="https://tablemate-dev.github.io/tm/">Playground</a></li>
+      <li><a href="https://github.com/tablemate-dev/tm/tree/main/docs">Docs</a></li>
+      <li><a href="https://github.com/tablemate-dev/tm">GitHub</a></li>
+      <li><a href="https://github.com/tablemate-dev/tm/issues">Issues</a></li>
+    </ul>
+    <ul class="footer-links">
+      <li><a href="https://github.com/tablemate-dev/tm/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="https://github.com/tablemate-dev/tm/blob/main/THIRD_PARTY.md">Third-party licenses</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+    <div class="footer-bottom">
+      <p>© 2026 Mauro DiNuzzo. tablemate and this website are open source under the MIT license.</p>
+      <a href="https://github.com/tablemate-dev/website">Website source <span class="ext" aria-hidden="true"></span></a>
+    </div>
+  </div></footer>
+</body>
+</html>

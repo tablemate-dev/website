@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy — tablemate</title>
+  <meta name="description" content="What the tablemate website and playground store and send: no cookies, no tracking.">
+  <meta name="theme-color" content="#f4f7f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101817" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://tablemate.dev/privacy.html">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script>try{const t=localStorage.getItem("tablemate-site-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="tablemate home"><span class="logo" aria-hidden="true"></span><span>tablemate</span></a>
+      <nav aria-label="Main navigation">
+        <a href="./">Home</a>
+        <a href="https://github.com/tablemate-dev/tm/tree/main/docs">Docs <span class="ext" aria-hidden="true"></span></a>
+        <a href="https://github.com/tablemate-dev/tm">GitHub <span class="ext" aria-hidden="true"></span></a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch color theme" hidden>
+          <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <a class="button button-small button-dark" href="https://tablemate-dev.github.io/tm/">Try the playground <span class="ext" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container legal">
+    <p class="eyebrow">PRIVACY</p>
+    <h1>Privacy<span class="accent">.</span></h1>
+    <p class="lead">The tablemate website (tablemate.dev) and the online tablemate playground use no cookies, no
+      analytics and no tracking, load nothing from third parties, and send nothing you write anywhere.</p>
+
+    <h2>What is stored in your browser</h2>
+    <p>Some data is kept in your browser's storage, on your device only, so that the pages remember it:</p>
+    <ul>
+      <li>The website: the colour theme you chose.</li>
+      <li>The playground: your models (their names and text), the colour theme, and the width and state of its
+        side panels, kept until you delete them or clear them.</li>
+    </ul>
+    <p>Nothing of this is sent anywhere. You can delete it at any time by deleting your models in the playground,
+      or by clearing the site data for these pages in your browser.</p>
+
+    <h2>Your models</h2>
+    <p>Models are checked and solved entirely in your browser: the playground's solver is SWI-Prolog compiled to
+      WebAssembly, loaded with the page.</p>
+    <p>A share link carries the model and its name in the link itself, after the <code>#</code>, a part that
+      browsers do not send to the server. Anyone you give the link to can read the model.</p>
+
+    <h2>Hosting</h2>
+    <p>The website and the playground are static pages hosted on GitHub Pages by GitHub, Inc. Like any web
+      server, GitHub receives the technical data of each request (such as your IP address and browser) and may
+      log it for security and to run the service; see the
+      <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub
+      General Privacy Statement <span class="ext" aria-hidden="true"></span></a>. We have no access to these logs.</p>
+    <p>Links to other sites, such as GitHub, take you to pages with their own privacy policies.</p>
+
+    <h2>The local playground</h2>
+    <p>The playground you run from the tablemate repository (<code>make playground</code>) is a local
+      application: it runs on your own computer, and keeps your models, and the optional session log, there. Its
+      assistant talks only to the LLM you run locally with Ollama.</p>
+
+    <h2>Contact</h2>
+    <p>Mauro DiNuzzo, who maintains tablemate. For questions about privacy, open an issue on
+      <a href="https://github.com/tablemate-dev/tm/issues">GitHub <span class="ext" aria-hidden="true"></span></a>.</p>
+
+    <p class="updated">Last updated: 18 December 2026.</p>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner">
+    <div><a class="footer-brand" href="./"><span class="logo" aria-hidden="true"></span>tablemate</a><p>State it as a table; the solver fills the blanks.</p></div>
+    <ul class="footer-links">
+      <li><a href="https://tablemate-dev.github.io/tm/">Playground</a></li>
+      <li><a href="https://github.com/tablemate-dev/tm/tree/main/docs">Docs</a></li>
+      <li><a href="https://github.com/tablemate-dev/tm">GitHub</a></li>
+      <li><a href="https://github.com/tablemate-dev/tm/issues">Issues</a></li>
+    </ul>
+    <ul class="footer-links">
+      <li><a href="https://github.com/tablemate-dev/tm/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="https://github.com/tablemate-dev/tm/blob/main/THIRD_PARTY.md">Third-party licenses</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+    <div class="footer-bottom">
+      <p>© 2026 Mauro DiNuzzo. tablemate and this website are open source under the MIT license.</p>
+      <a href="https://github.com/tablemate-dev/website">Website source <span class="ext" aria-hidden="true"></span></a>
+    </div>
+  </div></footer>
+</body>
+</html>
