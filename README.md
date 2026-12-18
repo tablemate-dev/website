@@ -62,8 +62,6 @@ with `tools/make_assets.py` (below).
   [Lucide](https://lucide.dev/) (`external-link`, v1.81.0); its ISC license is in
   `assets/LICENSE-lucide`.
 
-The layout and `theme.js` (theme toggle, copy buttons) follow the Bo website.
-
 ## License
 
 The website is released under the MIT license (see `LICENSE`), like tablemate. The fonts
