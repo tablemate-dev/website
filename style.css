@@ -22,7 +22,7 @@
   --shadow: 0 18px 48px rgba(24, 48, 46, .10);
   --tok-string: #a8531b; --tok-number: #1a6fa8; --tok-keyword: #7a4fa3; --tok-table: #0b6e8a; --tok-column: #3b5bb5;
   --sans: "Google Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Google Sans Code", "Cousine", "JetBrains Mono", ui-monospace, monospace;
+  --mono: "Google Sans Code", ui-monospace, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
