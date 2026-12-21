@@ -65,17 +65,17 @@
 <span class="comment"># Goal: Spread the shifts as evenly as possible.</span>
 
 <span class="keyword">TABLE</span> <span class="table">roster</span>
-  <span class="keyword">KNOWN</span>   <span class="column">Guard</span> <span class="keyword">IN</span> (Gil, Hal, Ivy, Jo, Kai, Lou)
-  <span class="keyword">KNOWN</span>   (<span class="column">Shift</span>, <span class="column">Day</span>, <span class="column">Part</span>)
-            <span class="keyword">IN</span> ((SatMorning, Saturday, Mor), …)
-  <span class="keyword">UNKNOWN</span> <span class="column">Works</span> <span class="keyword">IN</span> <span class="number">0</span>..<span class="number">1</span>
+    <span class="keyword">KNOWN</span>   <span class="column">Guard</span> <span class="keyword">IN</span> (Gil, Hal, Ivy, Jo, Kai, Lou)
+    <span class="keyword">KNOWN</span>   (<span class="column">Shift</span>, <span class="column">Day</span>, <span class="column">Part</span>)
+              <span class="keyword">IN</span> ((SatMorning, Saturday, Mor), …)
+    <span class="keyword">UNKNOWN</span> <span class="column">Works</span> <span class="keyword">IN</span> <span class="number">0</span>..<span class="number">1</span>
 
 <span class="keyword">CONSTRAINT</span> <span class="string">"Jo only works afternoons."</span>
-  <span class="keyword">MUSTBE</span> <span class="keyword">NONE</span> <span class="keyword">OF</span> <span class="table">roster</span>[<span class="column">Guard</span> = Jo, <span class="column">Part</span> &lt;&gt; Aft].<span class="column">Works</span>
+    <span class="keyword">MUSTBE</span> <span class="keyword">COUNT</span>(<span class="table">roster</span>[<span class="column">Guard</span> = Jo, <span class="column">Part</span> &lt;&gt; Aft, <span class="column">Works</span> = <span class="number">1</span>]) = <span class="number">0</span>
 
-<span class="keyword">OBJECTIVE</span>
-  <span class="keyword">MINIMIZE</span> <span class="keyword">MAX</span>(<span class="keyword">SUM</span>(<span class="table">roster</span>[<span class="column">Guard</span> = guard].<span class="column">Works</span>)
-               <span class="keyword">FOR</span> guard <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Guard</span>))</code></pre>
+<span class="keyword">OBJECTIVE</span> <span class="string">"Spread the shifts as evenly as possible."</span>
+    <span class="keyword">MINIMIZE</span> <span class="keyword">MAX</span>(<span class="keyword">COUNT</span>(<span class="table">roster</span>[<span class="column">Guard</span> = guard, <span class="column">Works</span> = <span class="number">1</span>])
+                 <span class="keyword">FOR</span> guard <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Guard</span>))</code></pre>
         </div>
         <a class="run-link" href="#example"><span aria-hidden="true">↓</span> The whole problem, and the plan the solver found</a>
       </div>
@@ -164,43 +164,43 @@
 <span class="comment"># Goal: Spread the shifts as evenly as possible.</span>
 
 <span class="keyword">TABLE</span> <span class="table">roster</span>
-  <span class="keyword">KNOWN</span>   <span class="column">Guard</span>              <span class="keyword">IN</span> (Gil, Hal, Ivy, Jo, Kai, Lou)
-  <span class="keyword">KNOWN</span>   (<span class="column">Shift</span>, <span class="column">Day</span>, <span class="column">Part</span>) <span class="keyword">IN</span> ((SatMorning, Saturday, Mor),
-                                 (SatAfternoon, Saturday, Aft),
-                                 (SatEvening, Saturday, Eve),
-                                 (SunMorning, Sunday, Mor),
-                                 (SunAfternoon, Sunday, Aft),
-                                 (SunEvening, Sunday, Eve))
-  <span class="keyword">UNKNOWN</span> <span class="column">Works</span>              <span class="keyword">IN</span> <span class="number">0</span>..<span class="number">1</span>
+    <span class="keyword">KNOWN</span>   <span class="column">Guard</span>              <span class="keyword">IN</span> (Gil, Hal, Ivy, Jo, Kai, Lou)
+    <span class="keyword">KNOWN</span>   (<span class="column">Shift</span>, <span class="column">Day</span>, <span class="column">Part</span>) <span class="keyword">IN</span> ((SatMorning, Saturday, Mor),
+                                   (SatAfternoon, Saturday, Aft),
+                                   (SatEvening, Saturday, Eve),
+                                   (SunMorning, Sunday, Mor),
+                                   (SunAfternoon, Sunday, Aft),
+                                   (SunEvening, Sunday, Eve))
+    <span class="keyword">UNKNOWN</span> <span class="column">Works</span>              <span class="keyword">IN</span> <span class="number">0</span>..<span class="number">1</span>
 
 <span class="keyword">CONSTRAINT</span> <span class="string">"Each shift needs exactly two guards."</span>
-  <span class="keyword">FOREACH</span> day <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Day</span>)
-  <span class="keyword">FOREACH</span> part <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Part</span>)
-  <span class="keyword">MUSTBE</span> <span class="keyword">SUM</span>(<span class="table">roster</span>[<span class="column">Day</span> = day, <span class="column">Part</span> = part].<span class="column">Works</span>) = <span class="number">2</span>
+    <span class="keyword">FOREACH</span> day <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Day</span>)
+    <span class="keyword">FOREACH</span> part <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Part</span>)
+    <span class="keyword">MUSTBE</span> <span class="keyword">COUNT</span>(<span class="table">roster</span>[<span class="column">Day</span> = day, <span class="column">Part</span> = part, <span class="column">Works</span> = <span class="number">1</span>]) = <span class="number">2</span>
 
 <span class="keyword">CONSTRAINT</span> <span class="string">"Nobody works two shifts on the same day."</span>
-  <span class="keyword">FOREACH</span> guard <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Guard</span>)
-  <span class="keyword">FOREACH</span> day <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Day</span>)
-  <span class="keyword">MUSTBE</span> <span class="keyword">SUM</span>(<span class="table">roster</span>[<span class="column">Guard</span> = guard, <span class="column">Day</span> = day].<span class="column">Works</span>) &lt;= <span class="number">1</span>
+    <span class="keyword">FOREACH</span> guard <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Guard</span>)
+    <span class="keyword">FOREACH</span> day <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Day</span>)
+    <span class="keyword">MUSTBE</span> <span class="keyword">COUNT</span>(<span class="table">roster</span>[<span class="column">Guard</span> = guard, <span class="column">Day</span> = day, <span class="column">Works</span> = <span class="number">1</span>]) &lt;= <span class="number">1</span>
 
 <span class="keyword">CONSTRAINT</span> <span class="string">"Nobody works Saturday evening and then Sunday morning."</span>
-  <span class="keyword">FOREACH</span> evening <span class="keyword">IN</span> <span class="table">roster</span>[<span class="column">Day</span> = Saturday, <span class="column">Part</span> = Eve]
-  <span class="keyword">MUSTBE</span> evening.<span class="column">Works</span> + <span class="table">roster</span>[<span class="column">Guard</span> = evening.<span class="column">Guard</span>, <span class="column">Day</span> = Sunday, <span class="column">Part</span> = Mor].<span class="column">Works</span> &lt;= <span class="number">1</span>
+    <span class="keyword">FOREACH</span> evening <span class="keyword">IN</span> <span class="table">roster</span>[<span class="column">Day</span> = Saturday, <span class="column">Part</span> = Eve]
+    <span class="keyword">MUSTBE</span> evening.<span class="column">Works</span> + <span class="table">roster</span>[<span class="column">Guard</span> = evening.<span class="column">Guard</span>, <span class="column">Day</span> = Sunday, <span class="column">Part</span> = Mor].<span class="column">Works</span> &lt;= <span class="number">1</span>
 
 <span class="keyword">CONSTRAINT</span> <span class="string">"Jo only works afternoons."</span>
-  <span class="keyword">MUSTBE</span> <span class="keyword">NONE</span> <span class="keyword">OF</span> <span class="table">roster</span>[<span class="column">Guard</span> = Jo, <span class="column">Part</span> &lt;&gt; Aft].<span class="column">Works</span>
+    <span class="keyword">MUSTBE</span> <span class="keyword">COUNT</span>(<span class="table">roster</span>[<span class="column">Guard</span> = Jo, <span class="column">Part</span> &lt;&gt; Aft, <span class="column">Works</span> = <span class="number">1</span>]) = <span class="number">0</span>
 
 <span class="keyword">CONSTRAINT</span> <span class="string">"Kai must work Saturday evening."</span>
-  <span class="keyword">MUSTBE</span> <span class="table">roster</span>[<span class="column">Guard</span> = Kai, <span class="column">Day</span> = Saturday, <span class="column">Part</span> = Eve].<span class="column">Works</span> = <span class="number">1</span>
+    <span class="keyword">MUSTBE</span> <span class="table">roster</span>[<span class="column">Guard</span> = Kai, <span class="column">Day</span> = Saturday, <span class="column">Part</span> = Eve].<span class="column">Works</span> = <span class="number">1</span>
 
 <span class="keyword">CONSTRAINT</span> <span class="string">"Gil and Hal never work together."</span>
-  <span class="keyword">FOREACH</span> gil <span class="keyword">IN</span> <span class="table">roster</span>[<span class="column">Guard</span> = Gil]
-  <span class="keyword">MUSTBE</span> gil.<span class="column">Works</span> + <span class="table">roster</span>[<span class="column">Guard</span> = Hal, <span class="column">Day</span> = gil.<span class="column">Day</span>, <span class="column">Part</span> = gil.<span class="column">Part</span>].<span class="column">Works</span> &lt;= <span class="number">1</span>
+    <span class="keyword">FOREACH</span> gil <span class="keyword">IN</span> <span class="table">roster</span>[<span class="column">Guard</span> = Gil]
+    <span class="keyword">MUSTBE</span> gil.<span class="column">Works</span> + <span class="table">roster</span>[<span class="column">Guard</span> = Hal, <span class="column">Day</span> = gil.<span class="column">Day</span>, <span class="column">Part</span> = gil.<span class="column">Part</span>].<span class="column">Works</span> &lt;= <span class="number">1</span>
 
-<span class="keyword">OBJECTIVE</span>
-  <span class="keyword">MINIMIZE</span> <span class="keyword">MAX</span>(<span class="keyword">SUM</span>(<span class="table">roster</span>[<span class="column">Guard</span> = guard].<span class="column">Works</span>) <span class="keyword">FOR</span> guard <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Guard</span>))</code></pre>
+<span class="keyword">OBJECTIVE</span> <span class="string">"Spread the shifts as evenly as possible."</span>
+    <span class="keyword">MINIMIZE</span> <span class="keyword">MAX</span>(<span class="keyword">COUNT</span>(<span class="table">roster</span>[<span class="column">Guard</span> = guard, <span class="column">Works</span> = <span class="number">1</span>]) <span class="keyword">FOR</span> guard <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Guard</span>))</code></pre>
           </div>
-          <a class="run-link" href="https://tablemate-dev.github.io/tm/#share=znVbfT9swEP5XTuGl0bJssLEHBJNaCCVAE0TKmEb7YIiBiNZGcUKppv3vO5-TJmko7ZaHKLbvx_fdfT7lt5VZe1YqVcbTRDx8muaK59OPKnm1HGuKR1sQJa_wkLM0Vg70k4kDJwxf_svcgVPpwBlLgIkYzmXuwIxld4-QPXIwgUC-8JTWM86fuIjdkdiCIa7VY3KfKWAph4hlA5kKTO_o7-49YhFSClp5L7w4yUVllYuFFSXHjcJQJ9A5tl3wGGKhPCA4jxXwV3aXTeaQzWTBiODsuBDIWxnPYSbTJ0XHBTwMr8ErNuUQszmZf1kyR5B5iofADQIChF5Co9L7UwObnL-6WDQMOym9WcnDYNl1qaBYvYwMWtHJ6purO0GJsBnITleZzDP5wDF3WpahL9lkD6LnlLPYUCnqriggwsCvZ6lUcjvh6DQSw27v3AOjiJEAOAvC6wAA-rpg0Hj8ADpvK8LRcrDr7p1IJ3bgiKHVBUszm9w7S80nrg7glu1o9zVPp6WXIgBubhygktjCHbc2dG-q8h_B12RcuW8OfSH6ylkDp7pfBaby16SyxoN1_-y627rZh2EQDS-7fjCEkbXRfbF08OPw0usenugroaMdhQMM0TGacbHDdt3oGZvdtiIJaLPBVTTseRBdDYqjGwwABxCXQsFvHWLsEhUblzst6Bvf3wZ84tSGRkq3N-bZJmCuyoGJT5I3fBYU9g-gXf7_HCoNRqU1gm0Us1J2UVHUybgGvhwuRi0fYIlIedyvEyolV0RE1Rf83qa3euxZNSBBGHgQHi8D0GOF8ux_1_ejSNTKsW501jMtZaCh9U6xCmpvMVs7ipuiQ-uqPWV6jFHvBxqt6gXNWgNUWx3VcOr1RXVVFn0Ie6fe4dD_4VEGP_AH_i8PBt2fnVWiXSgVUb9_TWz8T1DW3k31D6F_HKq_iPGfvw"><span aria-hidden="true">▶</span> Open it in the playground <span class="ext" aria-hidden="true"></span></a>
+          <a class="run-link" href="https://tablemate-dev.github.io/tm/#share=zlVbbUtswEP2VHfMST10X6OUhA50JwQ0G4nSIUzoleRBYgIdEYiybkOn037ta2XFsQy5-cCxpdfacvSj6a6VW20qkSnkSi4dPs0zxbPZRxa-WY81waQ-G8Ss8ZCyJlAO9eOrAGcOX_7Jw4Fw6cMFiYCKCS5k5MGfp3SOkjxwMEMgXntB4zvkTF5E7FnsQ4lg9xvepApZwGLK0LxOB7h393blHLkJKQSPvhecrmSitMrG0Iuc4kRtqB9rHgQseQy7kBwTnkQL-yu7S6QLSucwVEZ1DFwJ5K6MFzGXypGg5p4fwmrxiMw4RW5D555o5kswSXARuGBAh3CU0Kz0_M7Rp8xcXg4aw02I3K3QYLl9dCihGLyWDBjpZfXN1JsgRJgPV6SiTeSofOPpOijD0JJu2YficcBYZKXncFQEiDfx6lkrFt1OOm8Yi7JxcemAqYiwAn4tgcB3gb0-HDCqPH0Dr7ZpwdEHYVYDWUDt34JSh3U-WpDYBtGoFQHodwCnbMQAbnlajanIInNwBoiy1JQBObQ1Qrc-dJayUdAmwi4BlC5TbNf08B6PAZOGaqq7yYA72XfdAJ787CIbhVccPQhhbW_WPZeB_DK68TvdMN4nGOx30EaRlqsjFfNtVs2dMftOOSsIY9kfD8MSD7mAUhPnyDcLAMURF8eC3hnFyScdwMLHxfdjQsXVz17SQxCZLagN7J9lvqTHddGy8UE8U4lb1HOHPekHbHz81eYU98q4EuKz-PMpYRZOKjuIoMkQ_QE1RsdxbVVaUZI6JnTHJ978p8f1D0tocUn0EkZ-j77qD6hWy3_C26cit-qx5o8NuTejcpfeG342HeL0i0b5MV0EAUar5QbP3ckPntCGrrU5XuOqx_qznZXBy7nVD_5eHhLf-Iyki5gd-3__jQb_zu7Wu_FczhGrX956NdxNltW_Ke4u-rJQ3l8m__w"><span aria-hidden="true">▶</span> Open it in the playground <span class="ext" aria-hidden="true"></span></a>
         </details>
       </div>
     </section>
