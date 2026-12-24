@@ -120,12 +120,12 @@ h1 { margin-bottom: 24px; font-size: clamp(40px, 4.5vw, 58px); line-height: 1.06
 .code-window pre, .terminal pre { margin: 0; overflow-x: auto; font: 13.5px/1.75 var(--mono); }
 /* browsers give code its own monospace font, which would otherwise win over the one inherited from pre */
 .code-window pre code, .terminal pre code { font: inherit; }
-.code-window pre { padding: 24px 26px 28px; }
+.code-window pre { padding: 24px 20px 28px; }
 .comment { color: var(--muted); font-style: italic; }
 .string { color: var(--tok-string); }
 .number { color: var(--tok-number); }
-.keyword { color: var(--tok-keyword); font-weight: 700; }
-.table { color: var(--tok-table); font-weight: 700; }
+.keyword { color: var(--tok-keyword); } /* font-weight: 700; } */
+.table { color: var(--tok-table); } /* font-weight: 700; } */
 .column { color: var(--tok-column); }
 .logo-badge { position: absolute; right: -18px; bottom: -34px; width: 92px; padding: 12px; border: 1px solid var(--border); border-radius: 50%; background: var(--panel); box-shadow: var(--shadow); }
 .logo-badge .logo { width: 100%; color: var(--accent); }
