@@ -18,8 +18,7 @@ The repository links work once `tablemate-dev/tm` is public.
 
 ## Content
 
-The texts are drawn from the tablemate repository: `README.md`, `docs/language.md`
-and `docs/benchmark.md` (the 35/75 against 3/75 comparison is run 4 there). The
+The texts are drawn from the tablemate repository: `README.md` and `docs/language.md`. The
 example is `problems/rostering/museum-six.txt` and its reference model,
 `models/rostering/museum_six.tm`:
 
