@@ -70,10 +70,10 @@
                   <span class="keyword">IN</span> ((SatMorning, Saturday, Mor), …)
   <span class="keyword">UNKNOWN</span> <span class="column">Works</span> <span class="keyword">IN</span> <span class="number">0</span>..<span class="number">1</span>
 
-<span class="keyword">CONSTRAINT</span> <span class="string">"Jo only works afternoons."</span>
+<span class="keyword">CONSTRAINT</span> <span class="string">jo_only_afternoons</span>
   <span class="keyword">MUSTBE</span> <span class="keyword">COUNT</span>(<span class="table">roster</span>[<span class="column">Guard</span> = Jo, <span class="column">Part</span> &lt;&gt; Aft, <span class="column">Works</span> = <span class="number">1</span>]) = <span class="number">0</span>
 
-<span class="keyword">OBJECTIVE</span> <span class="string">"Spread the shifts as evenly as possible."</span>
+<span class="keyword">OBJECTIVE</span> <span class="string">even_spread</span>
   <span class="keyword">MINIMIZE</span> <span class="keyword">MAX</span>(<span class="keyword">COUNT</span>(<span class="table">roster</span>[<span class="column">Guard</span> = guard, <span class="column">Works</span> = <span class="number">1</span>])
                <span class="keyword">FOR</span> guard <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Guard</span>))</code></pre>
         </div>
@@ -88,7 +88,7 @@
           <div><dt>TABLE</dt><dd>One row for every combination of the known values: each row a possibility.</dd></div>
           <div><dt>KNOWN</dt><dd>The facts: what the problem states, fixed in advance.</dd></div>
           <div><dt>UNKNOWN</dt><dd>The blanks: values the solver must determine for every row.</dd></div>
-          <div><dt>CONSTRAINT</dt><dd>One block per requirement, labelled with its exact text.</dd></div>
+          <div><dt>CONSTRAINT</dt><dd>One block per requirement, named after what it requires.</dd></div>
           <div><dt>OBJECTIVE</dt><dd>The goal: what the solver minimizes or maximizes.</dd></div>
         </dl>
       </div>
@@ -101,7 +101,7 @@
       </div>
       <div class="idea-grid">
         <article class="idea-card"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18M3 9h18M3 15h18"/></svg></span><h3>Tables with blanks</h3><p>Each row is a possibility, such as "Jo works Saturday afternoon", and an <code>UNKNOWN</code> column says whether it happens. The plan is the same table, filled in.</p><code>UNKNOWN Works IN 0..1</code></article>
-        <article class="idea-card"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg></span><h3>Requirements in words</h3><p>Each requirement keeps its exact text as its label. When no plan exists, the conflict names the requirements that can't hold together.</p><code>CONSTRAINT "Jo only works afternoons."</code></article>
+        <article class="idea-card"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg></span><h3>Requirements with a name</h3><p>Each requirement has a name that says what it asks. When no plan exists, the conflict names the requirements that can't hold together.</p><code>CONSTRAINT jo_only_afternoons</code></article>
         <article class="idea-card"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21h8M15 5l4 4"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg></span><h3>Written by people and LLMs</h3><p>Small and regular, so that a local LLM can write it too: on our scheduling and rostering problems, gemma4:12b writes a correct model four times in five or better, with no fine-tuning.</p><code>MUSTBE COUNT(r[Works = 1]) &lt;= 2</code></article>
       </div>
       <p class="section-footnote"><a href="https://github.com/tablemate-dev/tm/blob/main/docs/language.md">Read the language guide <span class="ext" aria-hidden="true"></span></a></p>
@@ -111,7 +111,7 @@
       <div class="container">
         <div class="section-heading">
           <div><p class="eyebrow">AN EXAMPLE</p><h2>Six guards,<br>one weekend<span class="accent">.</span></h2></div>
-          <p>One of the problems tablemate is tested on. The request stays plain prose: the model keeps it as its opening comments, and labels each <code>CONSTRAINT</code> with a requirement's words.</p>
+          <p>One of the problems tablemate is tested on. The request stays plain prose: the model keeps it as its opening comments, and names each <code>CONSTRAINT</code> after what it requires.</p>
         </div>
         <div class="example-grid">
           <div class="panel request">
@@ -173,34 +173,34 @@
                                    (SunEvening, Sunday, Eve))
     <span class="keyword">UNKNOWN</span> <span class="column">Works</span>              <span class="keyword">IN</span> <span class="number">0</span>..<span class="number">1</span>
 
-<span class="keyword">CONSTRAINT</span> <span class="string">"Each shift needs exactly two guards."</span>
+<span class="keyword">CONSTRAINT</span> <span class="string">two_guards_per_shift</span>
     <span class="keyword">FOREACH</span> day <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Day</span>)
     <span class="keyword">FOREACH</span> part <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Part</span>)
     <span class="keyword">MUSTBE</span> <span class="keyword">COUNT</span>(<span class="table">roster</span>[<span class="column">Day</span> = day, <span class="column">Part</span> = part, <span class="column">Works</span> = <span class="number">1</span>]) = <span class="number">2</span>
 
-<span class="keyword">CONSTRAINT</span> <span class="string">"Nobody works two shifts on the same day."</span>
+<span class="keyword">CONSTRAINT</span> <span class="string">one_shift_a_day</span>
     <span class="keyword">FOREACH</span> guard <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Guard</span>)
     <span class="keyword">FOREACH</span> day <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Day</span>)
     <span class="keyword">MUSTBE</span> <span class="keyword">COUNT</span>(<span class="table">roster</span>[<span class="column">Guard</span> = guard, <span class="column">Day</span> = day, <span class="column">Works</span> = <span class="number">1</span>]) &lt;= <span class="number">1</span>
 
-<span class="keyword">CONSTRAINT</span> <span class="string">"Nobody works Saturday evening and then Sunday morning."</span>
+<span class="keyword">CONSTRAINT</span> <span class="string">no_saturday_evening_then_sunday_morning</span>
     <span class="keyword">FOREACH</span> evening <span class="keyword">IN</span> <span class="table">roster</span>[<span class="column">Day</span> = Saturday, <span class="column">Part</span> = Eve]
     <span class="keyword">MUSTBE</span> evening.<span class="column">Works</span> + <span class="table">roster</span>[<span class="column">Guard</span> = evening.<span class="column">Guard</span>, <span class="column">Day</span> = Sunday, <span class="column">Part</span> = Mor].<span class="column">Works</span> &lt;= <span class="number">1</span>
 
-<span class="keyword">CONSTRAINT</span> <span class="string">"Jo only works afternoons."</span>
+<span class="keyword">CONSTRAINT</span> <span class="string">jo_only_afternoons</span>
     <span class="keyword">MUSTBE</span> <span class="keyword">COUNT</span>(<span class="table">roster</span>[<span class="column">Guard</span> = Jo, <span class="column">Part</span> &lt;&gt; Aft, <span class="column">Works</span> = <span class="number">1</span>]) = <span class="number">0</span>
 
-<span class="keyword">CONSTRAINT</span> <span class="string">"Kai must work Saturday evening."</span>
+<span class="keyword">CONSTRAINT</span> <span class="string">kai_saturday_evening</span>
     <span class="keyword">MUSTBE</span> <span class="table">roster</span>[<span class="column">Guard</span> = Kai, <span class="column">Day</span> = Saturday, <span class="column">Part</span> = Eve].<span class="column">Works</span> = <span class="number">1</span>
 
-<span class="keyword">CONSTRAINT</span> <span class="string">"Gil and Hal never work together."</span>
+<span class="keyword">CONSTRAINT</span> <span class="string">gil_and_hal_apart</span>
     <span class="keyword">FOREACH</span> gil <span class="keyword">IN</span> <span class="table">roster</span>[<span class="column">Guard</span> = Gil]
     <span class="keyword">MUSTBE</span> gil.<span class="column">Works</span> + <span class="table">roster</span>[<span class="column">Guard</span> = Hal, <span class="column">Day</span> = gil.<span class="column">Day</span>, <span class="column">Part</span> = gil.<span class="column">Part</span>].<span class="column">Works</span> &lt;= <span class="number">1</span>
 
-<span class="keyword">OBJECTIVE</span> <span class="string">"Spread the shifts as evenly as possible."</span>
+<span class="keyword">OBJECTIVE</span> <span class="string">even_spread</span>
     <span class="keyword">MINIMIZE</span> <span class="keyword">MAX</span>(<span class="keyword">COUNT</span>(<span class="table">roster</span>[<span class="column">Guard</span> = guard, <span class="column">Works</span> = <span class="number">1</span>]) <span class="keyword">FOR</span> guard <span class="keyword">IN</span> <span class="keyword">DOMAIN</span>(<span class="table">roster</span>.<span class="column">Guard</span>))</code></pre>
           </div>
-          <a class="run-link" href="https://tablemate-dev.github.io/tm/#share=zlVbbUtswEP2VHfMST10X6OUhA50JwQ0G4nSIUzoleRBYgIdEYiybkOn037ta2XFsQy5-cCxpdfacvSj6a6VW20qkSnkSi4dPs0zxbPZRxa-WY81waQ-G8Ss8ZCyJlAO9eOrAGcOX_7Jw4Fw6cMFiYCKCS5k5MGfp3SOkjxwMEMgXntB4zvkTF5E7FnsQ4lg9xvepApZwGLK0LxOB7h393blHLkJKQSPvhecrmSitMrG0Iuc4kRtqB9rHgQseQy7kBwTnkQL-yu7S6QLSucwVEZ1DFwJ5K6MFzGXypGg5p4fwmrxiMw4RW5D555o5kswSXARuGBAh3CU0Kz0_M7Rp8xcXg4aw02I3K3QYLl9dCihGLyWDBjpZfXN1JsgRJgPV6SiTeSofOPpOijD0JJu2YficcBYZKXncFQEiDfx6lkrFt1OOm8Yi7JxcemAqYiwAn4tgcB3gb0-HDCqPH0Dr7ZpwdEHYVYDWUDt34JSh3U-WpDYBtGoFQHodwCnbMQAbnlajanIInNwBoiy1JQBObQ1Qrc-dJayUdAmwi4BlC5TbNf08B6PAZOGaqq7yYA72XfdAJ787CIbhVccPQhhbW_WPZeB_DK68TvdMN4nGOx30EaRlqsjFfNtVs2dMftOOSsIY9kfD8MSD7mAUhPnyDcLAMURF8eC3hnFyScdwMLHxfdjQsXVz17SQxCZLagN7J9lvqTHddGy8UE8U4lb1HOHPekHbHz81eYU98q4EuKz-PMpYRZOKjuIoMkQ_QE1RsdxbVVaUZI6JnTHJ978p8f1D0tocUn0EkZ-j77qD6hWy3_C26cit-qx5o8NuTejcpfeG342HeL0i0b5MV0EAUar5QbP3ckPntCGrrU5XuOqx_qznZXBy7nVD_5eHhLf-Iyki5gd-3__jQb_zu7Wu_FczhGrX956NdxNltW_Ke4u-rJQ3l8m__w"><span aria-hidden="true">▶</span> Open it in the playground <span class="ext" aria-hidden="true"></span></a>
+          <a class="run-link" href="https://tablemate-dev.github.io/tm/#share=zlVZtT9swEP4rp_Kl1bIM2MsHBJNKyUoHTScaxjSoLENMm9HaVZxQqmn_feez0zQpgzUf8mLfPffc3eNTfjeyxkEjVToTaSLH72a5FvnsrU6eGl5jhls7MEyeYJzzNNYedJOpB6ccb73HpQdflQdnPAEuYzhXuQcLnt1NIJsIsECgHkVK3wshHoSM_Ru5AxF-60lyn2ngqYAhz_oqlRjeM-_te-QilZL0FTwKt5PL0iqXKysKjgvO0AQwMfZ8CDhyoTgghYg1iCd-l02XkC2Uy4jo7PsQqlsVL2Gh0gdN244ewhvyms8ExHxJ5u9r5kgyT3EThGVAhNBLGlZmfWZpk_MHH4uGsNPCmxd5WC4ffSooVi8jgw10svrkm05QIGwGZmeqTOaZGguMnRZl6Co-PYDhPBU8tqm4umsCRBr4NldaJ7dTgU43MmofnwdgFXEjAa-zcHAV4rNrSgaVqxdC83lNeEYQrSpAc2iCe3DC0e4bT7MWATRrAqB8PcCllmcBXrmaG6pxELi4BUQptRUALv03QFWfW6ewJukSYJsEVkegdDf0XQ8uQ9uFK1Jd5cIe7Pr-nml-ZxAOo4t2L4zMKWD2kLC5SBnpxkJ9GVwE7c6pORDG92TQR4emVYyPvW1VzebY6E07ar817F8Oo-MAOoPLMHLb1wgDRxAXQsF3A-M5-kewN2rhfb_GWUlhiTLO0LfKg5LZJEKqbm2V2XOE7eE4slFI4gX_dcqH-Khxlopppzfmzjgz04NpaiJz06NKsBg1SLJSsFK5rmqogFGFdDFGLKs3UKNfbHfX0yjk5DBR1SPn_0w-vxQz442Vg-31opmZQeCHn43k623erYV44MlGzSpBavA0jl4okL8KVws0TqYMhyybcHwaAdYUhTO47EARDedhteRo9q9y09i0zIzVyRox821e66UeHH8NOlHvu20l0zTaXbxe2Ov3fgbQb_9ovqTO9fJiMi8fjRb-CejGwXX5l2B-Dcr_hNGfvw"><span aria-hidden="true">▶</span> Open it in the playground <span class="ext" aria-hidden="true"></span></a>
         </details>
       </div>
     </section>
